@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Balanced Diet – Fuel Your Body, Balance Your Life</title>
+
+  <!-- Optional: Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset & base */
+    * { box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      background: radial-gradient(1200px 400px at 10% 10%, #e8f7f3 0%, transparent 20%),
+                  linear-gradient(180deg,#f7fff9 0%, #f0f8f5 100%);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #21342b;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height: 1.45;
+    }
+
+    /* Header */
+    header {
+      max-width: 1100px;
+      margin: 0 auto 1.5rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background: linear-gradient(90deg,#e26db9 0%,#2f96f0 100%);
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(24,90,157,0.14);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    header h1 {
+      margin: 0;
+      font-family: "Merriweather", serif;
+      font-weight: 900;
+      font-size: 2.1rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    header h4 { margin: .45rem 0 0; font-weight: 900; opacity: .95; font-size: 1.1rem; }
+
+    /* Region wrapper style (applies to all details.region sections) */
+    details.region {
+      max-width: 1100px;
+      margin: 1rem auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fffb 100%);
+      border-radius: 12px;
+      padding: .85rem;
+      box-shadow: 0 8px 22px rgba(35,50,45,0.06);
+      border-left: 6px solid rgba(34,139,34,0.14);
+      overflow: visible;
+    }
+
+    /* Summary (section title) */
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-block;
+      padding: .35rem .6rem;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0b5a3a;
+      background: linear-gradient(90deg, rgba(67,160,71,0.06), rgba(14,116,144,0.02));
+      box-shadow: 0 2px 6px rgba(10,10,10,0.02);
+      border: 1px solid rgba(10,10,10,0.02);
+    }
+
+    /* Gallery grid */
+    .gallery {
+      margin-top: .9rem;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: start;
+    }
+
+    /* Photo card */
+    .photo-card {
+      background: linear-gradient(180deg,#ffffff,#fbfffb);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(20,40,30,0.06);
+      transition: transform .28s ease, box-shadow .28s ease;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .photo-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(20,40,30,0.10); }
+
+    .photo-card img {
+      display:block;
+      width:100%;
+      height:auto;
+      object-fit:cover;
+      background: linear-gradient(90deg,#f7fff8,#f0f8f5);
+    }
+
+    /* Caption area */
+    .caption {
+      padding: 1rem;
+      background: linear-gradient(180deg, rgba(226,252,232,0.9), rgba(240,251,255,0.9));
+      color: #14392c;
+      min-height: 4.25rem;
+    }
+    .caption h3 {
+      margin: 0 0 .6rem;
+      font-family: "Merriweather", serif;
+      font-size: 1.15rem;
+      color: #0d4b34;
+      letter-spacing: -0.01em;
+    }
+    .caption p {
+      margin: .4rem 0;
+      font-size: 1rem;
+      color: #27493e;
+    }
+    .caption p strong { color: #1b6147; }
+
+    /* Beautiful bullet list (reused for Promise of Wellness and others) */
+    .fancy-list {
+      margin: .5rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: .75rem;
+    }
+
+    .fancy-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: .6rem;
+      align-items: start;
+      padding: .58rem .7rem;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(245,255,250,0.6));
+      border: 1px solid rgba(10,10,10,0.03);
+      box-shadow: 0 4px 12px rgba(10,25,20,0.02);
+    }
+
+    .fancy-list .icon {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(180deg,#43a047,#1b5e20);
+      box-shadow: 0 3px 8px rgba(27,94,32,0.16);
+      flex-shrink: 0;
+    }
+
+    .fancy-list .text {
+      color: #123f33;
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .fancy-list .text strong { color: #b71c1c; font-weight: 700; }
+
+    /* Accent variants */
+    .icon.green { background: linear-gradient(180deg,#66bb6a,#2e7d32); }
+    .icon.blue  { background: linear-gradient(180deg,#29b6f6,#0288d1); }
+    .icon.orange{ background: linear-gradient(180deg,#ffb74d,#f57c00); }
+    .icon.purple{ background: linear-gradient(180deg,#ba68c8,#6a1b9a); }
+    .icon.red   { background: linear-gradient(180deg,#ef5350,#c62828); }
+
+    /* Small note style (optional) */
+    .note {
+      display:block;
+      margin-top:.8rem;
+      font-size:.92rem;
+      color:#476a5d;
+      opacity:.95;
+    }
+
+    /* Responsive */
+    @media (max-width:900px) {
+      header h1 { font-size: 1.6rem; }
+      .fancy-list li { grid-template-columns: 34px 1fr; padding: .5rem .6rem; }
+      .fancy-list .icon { width:34px; height:34px; font-size:1.05rem; border-radius:7px; }
+    }
+
+    @media (max-width:520px) {
+      .gallery { grid-template-columns: 1fr; }
+      header { padding: .9rem; }
+      .photo-card img { border-bottom: 1px solid rgba(0,0,0,0.03); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Balanced Diet – Fuel Your Body, Balance Your Life</h1>
+    <h4>Eat Right, Stay Healthy</h4>
+  </header>
+
+  <!-- Food Groups -->
+  <details class="region">
+    <summary>🥗 Food Groups</summary>
+    <div class="gallery">
+      <div class="photo-card">
+        <img src="3.jpeg" alt="Food Groups">
+        <div class="caption">
+          <h3>🌿 The Five Essential Food Groups</h3>
+          <ul class="fancy-list">
+            <li>
+              <span class="icon green">🥦</span>
+              <div class="text"><strong>Fruits & Vegetables:</strong> Rich in vitamins, minerals, and fiber. Aim for a rainbow on your plate.</div>
+            </li>
+            <li>
+              <span class="icon blue">🌾</span>
+              <div class="text"><strong>Grains:</strong> Choose whole grains like oats, brown rice, and whole wheat for steady energy and fiber.</div>
+            </li>
+            <li>
+              <span class="icon purple">🍗</span>
+              <div class="text"><strong>Proteins:</strong> Pulses, eggs, dairy, fish, and lean meats help growth, repair, and immunity.</div>
+            </li>
+            <li>
+              <span class="icon orange">🥛</span>
+              <div class="text"><strong>Dairy:</strong> Milk, yogurt, and cheese provide calcium and vitamin D for strong bones and teeth.</div>
+            </li>
+          </ul>
+          <span class="note">Tip: Mix colours and textures for more nutrients and better appetite appeal.</span>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Balanced Diet & Happy Children -->
+  <details class="region">
+    <summary>👧🏽 Balanced Diet Happy Children</summary>
+    <div class="gallery">
+      <div class="photo-card">
+        <img src="7.png" alt="Happy Children Eating">
+        <div class="caption">
+          <h3>🌟 Nourished Kids, Bright Futures</h3>
+          <p>A balanced diet helps children grow, learn, and play with energy and joy. It boosts immunity, supports brain development, and builds lifelong healthy habits.</p>
+
+          <h3 style="margin-top:1rem; font-size:1.02rem; color:#0d6b3f;">🍽️ Why Do We Need a Balanced Diet?</h3>
+          <ul class="fancy-list" style="margin-top:.6rem;">
+            <li><span class="icon green">⚡</span><div class="text">Gives us steady energy for play and learning.</div></li>
+            <li><span class="icon blue">💪</span><div class="text">Helps build strong muscles and bones.</div></li>
+            <li><span class="icon orange">🛡️</span><div class="text">Supports a healthy immune system to stay well.</div></li>
+            <li><span class="icon purple">🧠</span><div class="text">Improves focus, memory, and learning readiness.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Food Pyramid -->
+  <details class="region">
+    <summary>🔺 Food Pyramid</summary>
+    <div class="gallery">
+      <div class="photo-card">
+        <img src="8.jpg" alt="Food Pyramid">
+        <div class="caption">
+          <h3>📊 The Food Pyramid Guide</h3>
+          <p>The food pyramid shows proportions: base of grains and vegetables, middle of proteins and dairy, top of fats and sweets to enjoy sparingly.</p>
+          <ul class="fancy-list" style="margin-top:.6rem;">
+            <li><span class="icon green">🥗</span><div class="text"><strong>Portion tip:</strong> Half of the plate: vegetables & fruits</div></li>
+            <li><span class="icon blue">🍖</span><div class="text">One quarter: proteins</div></li>
+            <li><span class="icon orange">🍚</span><div class="text">One quarter: grains</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- The Promise of Wellness -->
+  <details class="region">
+    <summary>🌈 The Promise of Wellness</summary>
+    <div class="gallery">
+      <div class="photo-card">
+        <img src="12.jpg" alt="Healthy Lifestyle">
+        <div class="caption">
+          <h3>💖 A Lifelong Commitment</h3>
+          <ul class="fancy-list">
+            <li><span class="icon green">🍀</span><div class="text">Balanced eating is not a diet—it's a lifestyle.</div></li>
+            <li><span class="icon blue">💪</span><div class="text">It promises better mood, stronger immunity, and reduced risk of chronic diseases.</div></li>
+            <li><span class="icon purple">🧘</span><div class="text">Pair it with physical activity, sleep, and mindfulness for a holistic approach to health.</div></li>
+            <li><span class="icon orange">🤝</span><div class="text">Let’s all make a promise to eat a balanced diet and stay healthy.</div></li>
+            <li><span class="icon red">😊</span><div class="text">Eat a balanced diet, stay healthy, and happy!</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</body>
+</html>
